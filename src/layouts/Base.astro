@@ -2,7 +2,7 @@
 import '@fontsource/ibm-plex-sans/latin-400.css'; import '@fontsource/ibm-plex-sans/latin-600.css'; import '@fontsource/ibm-plex-sans/latin-700.css'; import '../estilo.css';
 import { PREVIA, materiais } from '../dados';
 interface Props { titulo: string; descricao?: string; modo?: 'vinho' | 'grafite' | 'bege'; arte?: string; trilha?: [string, string][]; sob?: string; secao?: string }
-const { titulo, descricao = 'Aulas e materiais de Matemática do Prof. João Alves Silva Júnior, da Univasf.', modo = 'bege', arte, trilha = [], sob, secao } = Astro.props;
+const { titulo, descricao = 'Aulas e materiais de Matemática do Prof. João Alves Silva Júnior, da UNIVASF.', modo = 'bege', arte, trilha = [], sob, secao } = Astro.props;
 const inicio = Astro.slots.has('capa');
 const menu = [['/disciplinas/', 'Disciplinas'], ...(materiais.length ? [['/materiais/', 'Materiais']] : []), ['/sobre/', 'Sobre']];
 ---

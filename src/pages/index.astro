@@ -5,7 +5,7 @@ const atuais = turmas.filter(t => t.data.situacao === 'atual');
 ---
 <Base titulo="Prof. João Alves" modo="vinho">
   <div class="capa" slot="capa">
-    <div class="titulo"><div class="caixa"><h1>Aulas e materiais de Matemática</h1><p>João Alves Silva Júnior, professor da Univasf</p></div></div>
+    <div class="titulo"><div class="caixa"><h1>Aulas e materiais de Matemática</h1><p>Prof. João Alves Silva Jr. (UNIVASF)</p></div></div>
     <div class="padrao"><img src="/arte/inicio.webp" alt="" /></div>
   </div>
   {atuais.length > 0 && <section><h2>Turmas de {atuais[0].data.periodo}</h2>
@@ -22,7 +22,7 @@ const atuais = turmas.filter(t => t.data.situacao === 'atual');
   .capa { display: grid; grid-template-columns: minmax(calc(var(--lado) + 472px), 56%) minmax(0, 1fr); min-height: clamp(330px, 40vw, 460px); }
   .titulo { align-self: center; padding: 40px 32px 56px var(--lado); }
   .caixa { --t: clamp(26px, calc((100vw - 100px) / 8.3), 46px); position: relative; max-width: 500px; padding: calc(var(--t) * .65) calc(var(--t) * .5) calc(var(--t) * .65) calc(var(--t) * .74); }
-  .caixa h1 { font-size: var(--t); } .caixa p { font-size: max(15px, calc(var(--t) * .37)); color: var(--s); margin-top: calc(var(--t) * .3); }
+  .caixa h1 { font-size: var(--t); } .caixa p { font-size: min(max(15px, calc(var(--t) * .37)), calc((100vw - 76px) / 15.9)); white-space: nowrap; color: var(--s); margin-top: calc(var(--t) * .3); }
   /* a volta aberta do J: a borda de cima é a de baixo dividida por 1,618 */
   .caixa::before, .caixa::after { content: ''; position: absolute; pointer-events: none; border: 2px solid var(--r); }
   .caixa::before { inset: 0 38.2% 50% 0; border-width: 2px 0 0 2px; border-radius: 16px 0 0 0; } .caixa::after { inset: 50% 0 0 0; border-width: 0 0 2px 2px; border-radius: 0 0 0 16px; }

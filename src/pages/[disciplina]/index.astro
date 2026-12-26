@@ -10,7 +10,7 @@ const minhas = turmas.filter(t => t.data.disciplina.id === d.id), atuais = minha
 const ref = (b: string) => b.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const dados = [x.horas && `${x.horas} horas`, x.codigo].filter(Boolean).join(', ');
 ---
-<Base titulo={x.nome} arte={d.id} trilha={[['/disciplinas/', 'Disciplinas']]} secao="Disciplinas" descricao={`${x.nome} na Univasf: ${x.ementa.slice(0, 120)}…`}>
+<Base titulo={x.nome} arte={d.id} trilha={[['/disciplinas/', 'Disciplinas']]} secao="Disciplinas" descricao={`${x.nome} na UNIVASF: ${x.ementa.slice(0, 120)}…`}>
   <section class="duas">
     <div>
       {atuais.map(t => <a class="chamada" href={linkTurma(t)}><strong>Turma de {t.data.periodo}</strong><span>{t.data.horario}</span></a>)}
