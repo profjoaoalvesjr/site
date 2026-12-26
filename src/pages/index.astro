@@ -5,7 +5,7 @@ const atuais = turmas.filter(t => t.data.situacao === 'atual');
 ---
 <Base titulo="Prof. João Alves" modo="vinho">
   <div class="capa" slot="capa">
-    <div class="titulo"><div class="caixa"><h1>Aulas e materiais de Matemática</h1><p>João Alves, professor da Univasf</p></div></div>
+    <div class="titulo"><div class="caixa"><h1>Aulas e materiais de Matemática</h1><p>João Alves Silva Júnior, professor da Univasf</p></div></div>
     <div class="padrao"><img src="/arte/inicio.webp" alt="" /></div>
   </div>
   {atuais.length > 0 && <section><h2>Turmas de {atuais[0].data.periodo}</h2>
@@ -17,10 +17,11 @@ const atuais = turmas.filter(t => t.data.situacao === 'atual');
     <div class="grupos">{GRUPOS.map(g => <div><h3>{g}</h3><ul>{disciplinas.filter(d => d.data.grupo === g).map(d => <li><a href={`/${d.id}/`}>{d.data.curto ?? d.data.nome}</a></li>)}</ul></div>)}</div></section>
 </Base>
 <style>
-  /* Título e padrão em colunas separadas. Tudo na moldura é medido por --t, que diminui com a largura da coluna: título, subtítulo e moldura encolhem juntos. */
-  .capa { display: grid; grid-template-columns: minmax(0, 1fr) 44%; min-height: clamp(330px, 40vw, 460px); }
-  .titulo { container-type: inline-size; align-self: center; padding: 40px 32px 56px var(--lado); }
-  .caixa { --t: clamp(26px, calc((min(100cqi, 500px) - 60px) / 8.3), 46px); position: relative; max-width: 500px; padding: calc(var(--t) * .65) calc(var(--t) * .5) calc(var(--t) * .65) calc(var(--t) * .74); }
+  /* Título e padrão em colunas separadas. Quando a janela estreita, a fonte não muda: primeiro o padrão cede largura e as linhas da moldura encurtam de 500
+     para 440 px; depois o padrão desce, e a moldura continua com 440. A fonte só diminui em telas de celular, onde o título não caberia. */
+  .capa { display: grid; grid-template-columns: minmax(calc(var(--lado) + 472px), 56%) minmax(0, 1fr); min-height: clamp(330px, 40vw, 460px); }
+  .titulo { align-self: center; padding: 40px 32px 56px var(--lado); }
+  .caixa { --t: clamp(26px, calc((100vw - 100px) / 8.3), 46px); position: relative; max-width: 500px; padding: calc(var(--t) * .65) calc(var(--t) * .5) calc(var(--t) * .65) calc(var(--t) * .74); }
   .caixa h1 { font-size: var(--t); } .caixa p { font-size: max(15px, calc(var(--t) * .37)); color: var(--s); margin-top: calc(var(--t) * .3); }
   /* a volta aberta do J: a borda de cima é a de baixo dividida por 1,618 */
   .caixa::before, .caixa::after { content: ''; position: absolute; pointer-events: none; border: 2px solid var(--r); }
@@ -32,6 +33,6 @@ const atuais = turmas.filter(t => t.data.situacao === 'atual');
   .capas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; } .capas img { width: 100%; height: auto; border-radius: 3px; transition: transform .18s; } .capas a:hover img { transform: translateY(-5px); }
   .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 28px 36px; } .grupos h3 { border-top: 2px solid var(--vinho2); padding-top: 10px; margin-bottom: 8px; } .grupos li { padding: 4px 0; }
   @media (max-width: 700px) { .capas { grid-template-columns: 1fr 1fr; gap: 14px; } }
-  @media (max-width: 640px) { .capa { grid-template-columns: 1fr; min-height: 0; } .titulo { padding: 34px var(--lado) 38px; } .padrao { height: 210px; } }
+  @media (max-width: 700px) { .capa { grid-template-columns: minmax(0, 1fr); min-height: 0; } .caixa { max-width: 440px; } .titulo { padding: 34px var(--lado) 38px; } .padrao { height: 210px; } }
   @media (prefers-reduced-motion: reduce) { .capas img { transition: none; } }
 </style>
