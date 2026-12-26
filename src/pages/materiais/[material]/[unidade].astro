@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro'; import Citar from '../../../layouts/Citar.astro';
+import { unidades, unidade, unidadesDe, material, nomeMaterial, data } from '../../../dados';
+export const getStaticPaths = () => unidades.map(u => ({ params: { material: u.id.split('/')[0], unidade: u.id.split('/')[1] }, props: { u } }));
+const { u } = Astro.props; const x = u.data, m = material(u.id.split('/')[0])!;
+const todas = unidadesDe(m.id), i = todas.findIndex(v => v.id === u.id), ant = todas[i - 1], prox = todas[i + 1];
+const requer = x.requer.map(r => unidade(r.id)).filter(v => !!v);
+---
+<Base titulo={x.titulo} arte={m.id} trilha={[['/materiais/', 'Materiais'], [`/materiais/${m.id}/`, `${nomeMaterial(m)}, ${m.data.titulo}`]]} secao="Materiais" descricao={x.resumo}>
+  <section class="duas">
+    <div>
+      {x.resumo && <div class="texto"><p>{x.resumo}</p></div>}
+      {x.videos.length > 0 && <><h2>Vídeos</h2>{x.videos.map(v => <figure><iframe src={`https://www.youtube-nocookie.com/embed/${v.youtube}`} title={v.titulo} loading="lazy" allowfullscreen></iframe><figcaption>{v.titulo}</figcaption></figure>)}</>}
+      {x.slides.length > 0 && <><h2>Slides</h2>{x.slides.filter(s => s.paginas.length).map(s => <ul class="paginas">{s.paginas.map((p, k) => <li><img src={`/arquivos/paginas/${p}.webp`} alt={`${s.titulo}, página ${k + 1}`} width="960" height="540" loading="lazy" /></li>)}</ul>)}
+        <ul class="filetes">{x.slides.map(s => <li><a class="linha" href={`/arquivos/${s.arquivo}`}><strong>{s.titulo}</strong><span>PDF</span></a></li>)}</ul></>}
+      {x.texto && <><h2>Texto</h2><ul class="filetes"><li><a class="linha" href={`/arquivos/${x.texto}`}><strong>Capítulo do livro</strong><span>PDF</span></a></li></ul></>}
+      {x.exercicios.length > 0 && <><h2>Exercícios</h2><ul class="filetes">{x.exercicios.map(s => <li><a class="linha" href={`/arquivos/${s.arquivo}`}><strong>{s.titulo}</strong><span>PDF</span></a></li>)}</ul></>}
+      <nav class="vizinhas" aria-label="Unidades vizinhas">{ant ? <a href={`/materiais/${ant.id}/`}>← {ant.data.titulo}</a> : <span></span>}{prox && <a href={`/materiais/${prox.id}/`}>{prox.data.titulo} →</a>}</nav>
+    </div>
+    <aside class="lado">
+      {requer.length > 0 && <><h3>Convém saber antes</h3><ul>{requer.map(r => <li><a href={`/materiais/${r.id}/`}>{r.data.titulo}</a></li>)}</ul></>}
+      <h3>Versão</h3><p>{data(x.versao)}</p>
+      <h3>Como citar</h3><Citar titulo={x.titulo} em={`${nomeMaterial(m)}, ${m.data.titulo}`} ano={x.versao.getUTCFullYear()} />
+      <h3>Uso</h3><p>Livre para fins educacionais e científicos, com citação do autor (CC BY-NC-SA 4.0). <a href="/uso/">Saiba mais</a></p>
+    </aside>
+  </section>
+</Base>
+<style>
+  .paginas { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; margin-bottom: 8px; } .paginas li { flex: 0 0 min(440px, 84%); scroll-snap-align: start; } .paginas img { width: 100%; height: auto; border: 1px solid var(--grafite3); border-radius: 4px; }
+  figure { margin: 0 0 18px; } iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; } figcaption { font-size: 15px; color: var(--grafite2); margin-top: 6px; }
+  .vizinhas { display: flex; justify-content: space-between; gap: 20px; margin-top: 44px; } .vizinhas a { padding: 8px 0; }
+</style>

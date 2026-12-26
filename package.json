@@ -1,0 +1,16 @@
+{
+  "name": "site-joao-alves",
+  "version": "1.0.0",
+  "description": "Site do Prof. João Alves",
+  "scripts": {
+    "previa": "astro dev",
+    "construir": "astro build && node ferramentas/confere.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^6.0.0",
+    "astro": "^7.5.3",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "type": "module"
+}

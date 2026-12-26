@@ -1,0 +1,5 @@
+---
+import { unidadesDe, recursos } from '../dados';
+const { material } = Astro.props;
+---
+<ul class="filetes">{unidadesDe(material).map(u => <li><a class="linha" href={`/materiais/${u.id}/`}><strong>{u.data.titulo}{u.data.rascunho && <span class="rasc">rascunho</span>}</strong><span>{recursos(u)}</span></a></li>)}</ul>

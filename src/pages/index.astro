@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { turmas, disciplinas, disciplina, materiais, linkTurma, nomeMaterial, GRUPOS } from '../dados';
+const atuais = turmas.filter(t => t.data.situacao === 'atual');
+---
+<Base titulo="Prof. João Alves" modo="vinho">
+  <div class="capa" slot="capa">
+    <div class="caixa"><h1>Aulas e materiais de Matemática</h1><p>João Alves, professor da Univasf</p></div>
+    <img src="/arte/inicio.webp" alt="" />
+  </div>
+  {atuais.length > 0 && <section><h2>Turmas de {atuais[0].data.periodo}</h2>
+    <div class="turmas">{atuais.map(t => <a class="chamada" href={linkTurma(t)}><strong>{disciplina(t.data.disciplina.id).data.nome}</strong><span>{t.data.horario}</span></a>)}</div></section>}
+  {materiais.length > 0 && <section><h2>Álgebra & Geometria</h2>
+    <p class="intro">Livro em quatro volumes, com slides e vídeos, para quem estuda engenharia e quer entender de onde vêm as regras que usa.</p>
+    <ul class="capas">{materiais.filter(m => m.data.colecao).map(m => <li><a href={`/materiais/${m.id}/`}><img src={`/arte/capa-${m.id}.webp`} alt={`${nomeMaterial(m)}: ${m.data.titulo}`} width="720" height="960" loading="lazy" /></a></li>)}</ul></section>}
+  <section><h2>Disciplinas</h2>
+    <div class="grupos">{GRUPOS.map(g => <div><h3>{g}</h3><ul>{disciplinas.filter(d => d.data.grupo === g).map(d => <li><a href={`/${d.id}/`}>{d.data.curto ?? d.data.nome}</a></li>)}</ul></div>)}</div></section>
+</Base>
+<style>
+  .capa { position: relative; min-height: clamp(330px, 40vw, 460px); display: flex; align-items: center; padding: 40px var(--lado) 56px; overflow: hidden; }
+  .capa img { position: absolute; right: 0; top: 0; height: 100%; width: 100%; object-fit: cover; object-position: right center; max-width: none; }
+  /* a volta aberta do J: a borda de cima é a de baixo dividida por 1,618 */
+  .caixa { position: relative; z-index: 1; width: min(500px, 100%); padding: 30px 26px 30px 34px; } .caixa p { color: var(--rosa2); margin-top: 14px; }
+  .caixa::before, .caixa::after { content: ''; position: absolute; pointer-events: none; border: 2px solid var(--rosa2); }
+  .caixa::before { inset: 0 38.2% 50% 0; border-width: 2px 0 0 2px; border-radius: 16px 0 0 0; } .caixa::after { inset: 50% 0 0 0; border-width: 0 0 2px 2px; border-radius: 0 0 0 16px; }
+  .turmas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; } .turmas .chamada { margin: 0; }
+  .intro { max-width: 62ch; margin-bottom: 22px; }
+  .capas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; } .capas img { width: 100%; height: auto; border-radius: 3px; transition: transform .18s; } .capas a:hover img { transform: translateY(-5px); }
+  .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 28px 36px; } .grupos h3 { border-top: 2px solid var(--vinho2); padding-top: 10px; margin-bottom: 8px; } .grupos li { padding: 4px 0; }
+  @media (max-width: 700px) { .capas { grid-template-columns: 1fr 1fr; gap: 14px; } .capa { align-items: flex-start; min-height: 480px; } .capa img { height: 62%; top: auto; bottom: 0; } }
+  @media (prefers-reduced-motion: reduce) { .capas img { transition: none; } }
+</style>

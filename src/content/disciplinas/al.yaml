@@ -1,0 +1,21 @@
+nome: Álgebra Linear
+grupo: Geometria e Álgebra
+ordem: 2
+codigo: MATM0046 / MATM0118
+horas: 60
+requer:
+- ga
+ementa: Sistemas lineares e matrizes. Espaço vetorial, subespaço, combinação linear, base e dimensão. Transformação linear e matriz associada. Teorema do núcleo e da imagem. Autovalores e autovetores. Diagonalização de operadores lineares. Produto interno. Operadores autoadjuntos e ortogonais.
+basica:
+- 'BOLDRINI, J. L. et al. **Álgebra linear**. 3. ed. São Paulo: Harbra, 1986.'
+- 'KOLMAN, B.; HILL, D. **Introdução à álgebra linear com aplicações**. 8. ed. São Paulo: LTC, 2006.'
+- 'STEINBRUCH, A.; WINTERLE, P. **Álgebra linear**. 2. ed. São Paulo: Pearson, 1995.'
+- 'ANTON, H.; RORRES, C. **Álgebra linear com aplicações**. 10. ed. Porto Alegre: Bookman, 2012.'
+complementar:
+- 'HOFFMAN, K.; KUNZE, R. **Álgebra linear**. São Paulo: Polígono, 1971.'
+- 'LIMA, E. L. **Álgebra linear**. 9. ed. Rio de Janeiro: SBM/IMPA, 2016.'
+- 'LAWSON, T. **Álgebra linear**. 3. ed. Rio de Janeiro: LTC, 1997.'
+- 'LAY, D. C. **Álgebra linear e suas aplicações**. 4. ed. São Paulo: LTC, 2013.'
+- 'DE ARAUJO, T. **Álgebra linear**: teoria e aplicações. Rio de Janeiro: SBM, 2014.'
+- 'CALLIOLI, C. A.; DOMINGUES, H. H.; COSTA, R. C. F. **Álgebra linear e aplicações**. 4. ed. São Paulo: Atual, 1983.'
+- 'COELHO, F. U.; LOURENÇO, M. L. **Um curso de álgebra linear**. São Paulo: EDUSP, 2001.'

@@ -1,0 +1,42 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css'; import '@fontsource/ibm-plex-sans/latin-600.css'; import '@fontsource/ibm-plex-sans/latin-700.css'; import '../estilo.css';
+import { PREVIA, materiais } from '../dados';
+interface Props { titulo: string; descricao?: string; modo?: 'vinho' | 'grafite' | 'bege'; arte?: string; trilha?: [string, string][]; sob?: string; secao?: string }
+const { titulo, descricao = 'Aulas e materiais de Matemática do Prof. João Alves, da Univasf.', modo = 'bege', arte, trilha = [], sob, secao } = Astro.props;
+const inicio = Astro.slots.has('capa');
+const menu = [['/disciplinas/', 'Disciplinas'], ...(materiais.length ? [['/materiais/', 'Materiais']] : []), ['/sobre/', 'Sobre']];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
+    <title>{inicio ? titulo : `${titulo} · Prof. João Alves`}</title>
+    <meta name="description" content={descricao} /><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/arte/favicon.svg" />
+    {PREVIA && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+    {PREVIA && <p class="previa">Prévia: inclui rascunhos, e os arquivos das unidades ainda não estão ligados.</p>}
+    <header class={`topo ${modo}`}>
+      <div class="barra">
+        <a href="/" aria-label="Prof. João Alves, página inicial"><img src={modo === 'bege' ? '/arte/logo.svg' : '/arte/logo-negativo.svg'} alt="JOÃO" width="116" height="37" /></a>
+        <nav aria-label="Principal"><ul>{menu.map(([h, t]) => <li><a href={h} aria-current={secao === t ? 'page' : undefined}>{t}</a></li>)}</ul></nav>
+      </div>
+      {inicio ? <slot name="capa" /> :
+        <div class="faixa">
+          <div>
+            {trilha.length > 0 && <p class="trilha">{trilha.map(([h, t], i) => <>{i > 0 && ' / '}<a href={h}>{t}</a></>)}</p>}
+            <h1>{titulo}</h1>{sob && <p class="sob">{sob}</p>}
+          </div>
+          <div class="arte">{arte && <img src={`/arte/${arte}.webp`} alt="" />}</div>
+        </div>}
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer class="rodape">
+      <div><img src="/arte/logo-negativo.svg" alt="" width="104" height="33" /><p>Prof. João Alves</p><p>Universidade Federal do Vale do São Francisco</p></div>
+      <div><p><a href="mailto:joao.alvesj@univasf.edu.br">joao.alvesj@univasf.edu.br</a></p><p><a href="https://www.youtube.com/channel/UCauCjDCwr-G0zYVv68TroaA">Canal no YouTube</a></p><p><a href="http://lattes.cnpq.br/3992010663568079">Currículo Lattes</a></p></div>
+      <div><p>© {new Date().getFullYear()} João Alves</p><p><a href="/uso/">Uso dos materiais</a></p></div>
+    </footer>
+  </body>
+</html>

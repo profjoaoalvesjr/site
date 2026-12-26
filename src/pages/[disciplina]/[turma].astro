@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { turmas, disciplina, unidade, linkTurma, dia, semana } from '../../dados';
+export const getStaticPaths = () => turmas.map(t => ({ params: { disciplina: t.data.disciplina.id, turma: linkTurma(t).split('/')[2] }, props: { t } }));
+const { t } = Astro.props; const x = t.data, d = disciplina(x.disciplina.id);
+const provas = x.cronograma.filter(a => a.prova);
+---
+<Base titulo={`Turma de ${x.periodo}`} arte={d.id} trilha={[['/disciplinas/', 'Disciplinas'], [`/${d.id}/`, d.data.nome]]} secao="Disciplinas">
+  <section class="duas">
+    <div>
+      {x.aviso && <p class="aviso">{x.aviso}</p>}
+      {x.cronograma.length > 0 ? <><h2>{x.situacao === 'atual' ? 'Cronograma' : 'Assuntos das aulas'}</h2>
+        <ol class="aulas">{x.cronograma.map(a => <li class:list={{ prova: a.prova }}><time datetime={a.data.toISOString().slice(0, 10)}>{dia(a.data)} <small>{semana(a.data)}</small></time>
+          <div><p>{a.assunto}</p>{a.unidades.length > 0 && <p class="us">{a.unidades.map(r => unidade(r.id)).filter(u => !!u).map((u, i) => <>{i > 0 && ', '}<a href={`/materiais/${u.id}/`}>{u.data.titulo}</a></>)}</p>}</div></li>)}</ol></>
+        : <p>O cronograma será publicado no início do semestre.</p>}
+      {x.avaliacao && <><h2>Avaliação</h2><div class="texto"><p>{x.avaliacao}</p></div></>}
+    </div>
+    <aside class="lado">
+      <h3>Horário</h3><p>{x.horario}</p>{x.sala && <p>{x.sala}</p>}
+      <h3>Turma</h3><p>{x.turma}, {x.cursos}</p>
+      {provas.length > 0 && <><h3>Provas</h3><ul>{provas.map(p => <li>{p.assunto}: {dia(p.data)}</li>)}</ul></>}
+      {x.plano && <><h3>Documentos</h3><p><a href={`/arquivos/${x.plano}`}>Plano de ensino (PDF)</a></p></>}
+    </aside>
+  </section>
+</Base>
+<style>
+  .aulas { border-top: 1px solid var(--grafite3); } .aulas li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--grafite3); }
+  time { font-weight: 600; color: var(--vinho2); font-variant-numeric: tabular-nums; } small { font-weight: 400; color: var(--grafite2); font-size: 14px; margin-left: 4px; } .us { font-size: 15px; margin-top: 2px; }
+  .prova { background: var(--vinho2); color: #fff; margin: -1px -14px 0; padding: 11px 14px !important; border: 0 !important; font-weight: 600; } .prova + .prova { margin-top: 1px; } .prova time, .prova small { color: var(--rosa2); }
+</style>

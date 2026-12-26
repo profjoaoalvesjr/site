@@ -1,0 +1,26 @@
+nome: Matemática Básica para Engenharia I
+grupo: Matemática Básica
+ordem: 1
+horas: 90
+ementa: Noções de lógica e teoria dos conjuntos. Conjuntos numéricos e propriedades dos números naturais, inteiros, racionais e reais. Geometria sintética plana e trigonometria. Funções reais algébricas, exponenciais, logarítmicas e trigonométricas. Sequências. Limite e continuidade.
+materiais:
+- ag1
+- ag3
+basica:
+- 'DOLCE, O.; POMPEO, J. N. **Fundamentos de matemática elementar**: geometria plana. 9. ed. São Paulo: Atual, 2013. v. 9.'
+- 'IEZZI, G. **Fundamentos de matemática elementar**: trigonometria. 9. ed. São Paulo: Atual, 2013. v. 3.'
+- 'IEZZI, G.; DOLCE, O.; MURAKAMI, C. **Fundamentos de matemática elementar**: logaritmos. 10. ed. São Paulo: Atual, 2013. v. 2.'
+- 'IEZZI, G.; MURAKAMI, C. **Fundamentos de matemática elementar**: conjuntos e funções. 9. ed. São Paulo: Atual, 2013. v. 1.'
+- 'LIMA, E. L.; CARVALHO, P. C. P.; WAGNER, E.; MORGADO, A. C. **A matemática do ensino médio**. 12. ed. Rio de Janeiro: SBM, 2021. v. 1.'
+- 'LIMA, E. L.; CARVALHO, P. C. P.; WAGNER, E.; MORGADO, A. C. **A matemática do ensino médio**. 8. ed. Rio de Janeiro: SBM, 2021. v. 2.'
+complementar:
+- 'BIRD, J. **Basic engineering mathematics**. 5. ed. Burlington: Elsevier, 2010.'
+- 'CHIOSSI, S. G. **Essential mathematics for undergraduates**: a guided approach to algebra, geometry, topology and analysis. Cham: Springer, 2021.'
+- 'CUNNINGHAM, D. W. **A logical introduction to proof**. New York: Springer, 2012.'
+- 'GARCÍA, J. L. **Intuitive axiomatic set theory**. Boca Raton: CRC Press, 2024.'
+- 'GREENBERG, M. J. **Euclidean and non-Euclidean geometries**: development and history. 4. ed. New York: W. H. Freeman, 2008.'
+- 'HALE, M. **Essentials of mathematics**: introduction to theory, proof, and the professional culture. Washington: MAA, 2003.'
+- 'LEE, J. M. **Axiomatic geometry**. Providence: AMS, 2013.'
+- 'PAMFILOS, P. **Lectures on Euclidean geometry**. Cham: Springer, 2024. v. 1.'
+- 'STEWART, J.; REDLIN, L.; WATSON, S. **Precalculus**: mathematics for calculus. 8. ed. Boston: Cengage, 2024.'
+- 'STILLWELL, J. **The story of proof**: logic and the history of mathematics. Princeton: Princeton University Press, 2022.'

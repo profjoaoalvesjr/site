@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro'; import Unidades from '../../layouts/Unidades.astro';
+import { disciplinas, disciplina, material, turmas, linkTurma, nomeMaterial } from '../../dados';
+export const getStaticPaths = () => disciplinas.map(d => ({ params: { disciplina: d.id }, props: { d } }));
+const { d } = Astro.props; const x = d.data;
+const mats = x.materiais.map(m => material(m.id)).filter(m => !!m);
+const [principal, ...outros] = mats;
+const minhas = turmas.filter(t => t.data.disciplina.id === d.id), atuais = minhas.filter(t => t.data.situacao === 'atual'), antigas = minhas.filter(t => t.data.situacao !== 'atual');
+// nos dados, o título da obra vem entre ** **, para o destaque da ABNT
+const ref = (b: string) => b.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const dados = [x.horas && `${x.horas} horas`, x.codigo].filter(Boolean).join(', ');
+---
+<Base titulo={x.nome} arte={d.id} trilha={[['/disciplinas/', 'Disciplinas']]} secao="Disciplinas" descricao={`${x.nome} na Univasf: ${x.ementa.slice(0, 120)}…`}>
+  <section class="duas">
+    <div>
+      {atuais.map(t => <a class="chamada" href={linkTurma(t)}><strong>Turma de {t.data.periodo}</strong><span>{t.data.horario}</span></a>)}
+      {principal && <><div class="cab"><h2><a href={`/materiais/${principal.id}/`}>{nomeMaterial(principal)}</a></h2><span>{principal.data.titulo}</span></div><Unidades material={principal.id} /></>}
+      {x.listas.length > 0 && <><h2>Listas de exercícios</h2><ul class="filetes">{x.listas.map(l => <li><a class="linha" href={`/arquivos/${l.arquivo}`}><strong>{l.titulo}</strong><span>PDF</span></a></li>)}</ul></>}
+      <h2>Ementa</h2><div class="texto"><p>{x.ementa}</p></div>
+      {x.basica.length > 0 && <><h2>Bibliografia</h2><ul class="biblio">{x.basica.map(b => <li set:html={ref(b)} />)}</ul>
+        {x.complementar.length > 0 && <details><summary>Bibliografia complementar</summary><ul class="biblio">{x.complementar.map(b => <li set:html={ref(b)} />)}</ul></details>}</>}
+    </div>
+    <aside class="lado">
+      {dados && <><h3>{x.codigo ? 'Carga horária e código' : 'Carga horária'}</h3><p>{dados}</p></>}
+      {x.requer.length > 0 && <><h3>Pré-requisitos</h3><ul>{x.requer.map(r => <li><a href={`/${r.id}/`}>{disciplina(r.id).data.curto ?? disciplina(r.id).data.nome}</a></li>)}</ul></>}
+      {outros.length > 0 && <><h3>Também usa</h3><ul>{outros.map(m => <li><a href={`/materiais/${m.id}/`}>{nomeMaterial(m)}, {m.data.titulo}</a></li>)}</ul></>}
+      {antigas.length > 0 && <><h3>Turmas anteriores</h3><ul>{antigas.map(t => <li><a href={linkTurma(t)}>{t.data.periodo}, turma {t.data.turma}</a></li>)}</ul></>}
+    </aside>
+  </section>
+</Base>

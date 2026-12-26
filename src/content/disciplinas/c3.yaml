@@ -1,0 +1,18 @@
+nome: Cálculo Diferencial e Integral III
+curto: Cálculo III
+grupo: Cálculo
+ordem: 3
+codigo: MATM0044 / MATM0121
+horas: 60
+requer:
+- c2
+ementa: Integrais múltiplas. Mudança de variáveis em integrais múltiplas. Campos vetoriais e campos escalares. Gradiente, divergente e rotacional. Integrais de linha. Integrais de superfície. Teorema de Green, Teorema de Stokes e Teorema da Divergência. Aplicações.
+basica:
+- 'GUIDORIZZI, H. L. **Um curso de Cálculo**. 5. ed. Rio de Janeiro: LTC, 2001. v. 2-3.'
+- 'STEWART, J. **Cálculo**. 8. ed. São Paulo: Cengage Learning, 2017. v. 2.'
+- 'LEITHOLD, L. **O Cálculo com Geometria Analítica**. 3. ed. São Paulo: Harbra, 1994. v. 1-2.'
+complementar:
+- 'THOMAS, G. B. **Cálculo**. 2. ed. São Paulo: Makron Books, 2003. v. 2.'
+- 'FLEMMING, D. M.; GONÇALVES, M. B. **Cálculo B**. 2. ed. São Paulo: Pearson, 2007.'
+- 'FLEMMING, D. M.; GONÇALVES, M. B. **Cálculo C**. 3. ed. São Paulo: Makron Books, 2000.'
+- 'MUNEM, M. A.; FOULIS, D. J. **Cálculo**. Rio de Janeiro: LTC, 1982. v. 2.'

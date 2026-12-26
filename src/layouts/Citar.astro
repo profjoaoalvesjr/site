@@ -1,0 +1,7 @@
+---
+// Referência pronta para copiar, no formato da ABNT.
+interface Props { titulo: string; em?: string; ano?: number }
+const { titulo, em, ano = new Date().getFullYear() } = Astro.props;
+---
+<p class="citar">ALVES, João. <strong>{titulo}</strong>.{em && ` ${em}.`} Juazeiro, {ano}. Disponível em: {new URL(Astro.url.pathname, Astro.site).href}. Acesso em: dia mês ano.</p>
+<style>.citar { overflow-wrap: anywhere; user-select: all; }</style>

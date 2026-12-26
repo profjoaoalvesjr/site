@@ -1,0 +1,73 @@
+disciplina: ga
+periodo: '2026.2'
+turma: '11'
+cursos: Engenharia Civil
+horario: Terça e quinta, das 14h às 16h
+situacao: encerrada
+cronograma:
+- data: '2026-08-18'
+  assunto: Apresentação da disciplina. Segmentos orientados e vetores.
+- data: '2026-08-20'
+  assunto: Soma de vetores.
+- data: '2026-08-25'
+  assunto: Multiplicação de vetor por número.
+- data: '2026-08-27'
+  assunto: Soma de ponto e vetor. Dependência linear.
+- data: '2026-09-01'
+  assunto: Dependência e independência linear (continuação).
+- data: '2026-09-03'
+  assunto: Bases. Determinantes por expansão de Laplace.
+- data: '2026-09-10'
+  assunto: Bases (continuação).
+- data: '2026-09-15'
+  assunto: Medida angular e produto escalar.
+- data: '2026-09-17'
+  assunto: Projeção ortogonal.
+- data: '2026-09-22'
+  assunto: 1ª prova
+  prova: true
+- data: '2026-09-24'
+  assunto: Orientação de 𝕍ⁿ. Produto vetorial.
+- data: '2026-09-29'
+  assunto: Produto vetorial (continuação). Produto misto.
+- data: '2026-10-01'
+  assunto: Produto misto (continuação).
+- data: '2026-10-06'
+  assunto: Produto misto (continuação). Sistemas de coordenadas.
+- data: '2026-10-08'
+  assunto: Equações de retas nas formas vetorial, paramétrica e simétrica.
+- data: '2026-10-13'
+  assunto: Terminologia e notações tradicionais de sistemas de coordenadas. Equações de plano nas formas vetorial e paramétrica.
+- data: '2026-10-15'
+  assunto: Equação geral de plano.
+- data: '2026-10-22'
+  assunto: Exercícios.
+- data: '2026-10-27'
+  assunto: 2ª prova
+  prova: true
+- data: '2026-11-03'
+  assunto: Retas e circunferências no plano.
+- data: '2026-11-05'
+  assunto: Elipse.
+- data: '2026-11-10'
+  assunto: Parábola.
+- data: '2026-11-12'
+  assunto: Hipérbole.
+- data: '2026-11-17'
+  assunto: Equação geral de cônica.
+- data: '2026-11-24'
+  assunto: Transformações geométricas.
+- data: '2026-11-26'
+  assunto: Quádricas.
+- data: '2026-12-01'
+  assunto: Quádricas (continuação).
+- data: '2026-12-03'
+  assunto: Exercícios de quádricas.
+- data: '2026-12-04'
+  assunto: Revisão e exercícios.
+- data: '2026-12-08'
+  assunto: 3ª prova
+  prova: true
+- data: '2026-12-17'
+  assunto: Final
+  prova: true

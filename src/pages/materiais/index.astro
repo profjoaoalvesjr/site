@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { materiais, disciplinas, nomeMaterial } from '../../dados';
+const usam = (id: string) => disciplinas.filter(d => d.data.materiais.some(m => m.id === id));
+---
+<Base titulo="Materiais" modo="grafite" arte="materiais" secao="Materiais">
+  {(['atual', 'anterior'] as const).map(e => { const l = materiais.filter(m => m.data.estado === e); return l.length > 0 && <section>
+    {e === 'anterior' && <h2>Materiais anteriores</h2>}
+    <ul class="mats">{l.map(m => <li><a href={`/materiais/${m.id}/`} tabindex="-1" aria-hidden="true"><img src={`/arte/capa-${m.id}.webp`} alt="" width="720" height="960" /></a>
+      <div><p class="nota">{nomeMaterial(m)}</p><h2><a href={`/materiais/${m.id}/`}>{m.data.titulo}</a></h2><p>{m.data.descricao}</p>
+        {usam(m.id).length > 0 && <p class="nota">Usado em {usam(m.id).map((d, i) => <>{i > 0 && ', '}<a href={`/${d.id}/`}>{d.data.curto ?? d.data.nome}</a></>)}</p>}</div></li>)}</ul></section>; })}
+</Base>
+<style>
+  .mats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 34px 44px; } li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: start; } img { border-radius: 3px; width: 100%; height: auto; }
+  h2 { margin: 2px 0 8px; } h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; } div p + p { margin-top: 10px; }
+  @media (max-width: 520px) { li { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; } }
+</style>

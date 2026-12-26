@@ -1,0 +1,73 @@
+disciplina: al
+periodo: '2026.2'
+turma: P2
+cursos: Engenharia de Produção
+horario: Segunda e quarta, das 14h às 16h
+situacao: encerrada
+cronograma:
+- data: '2026-08-17'
+  assunto: Apresentação da disciplina. Fundamentos de sistemas lineares.
+- data: '2026-08-19'
+  assunto: Redução por linhas e formas escalonadas.
+- data: '2026-08-24'
+  assunto: Exercícios sobre redução por linhas e formas escalonadas.
+- data: '2026-08-26'
+  assunto: Equivalências entre sistemas lineares, equações matriciais e vetoriais.
+- data: '2026-08-31'
+  assunto: Conjuntos solução de sistemas lineares.
+- data: '2026-09-02'
+  assunto: Independência linear.
+- data: '2026-09-09'
+  assunto: Transformações lineares de ℝⁿ em ℝᵐ.
+- data: '2026-09-14'
+  assunto: 'A matriz canônica de uma transformação linear de ℝⁿ em ℝᵐ. Exemplos de transformações lineares com significado geométrico: rotações, dilatações, reflexões, cisalhamentos e projeções.'
+- data: '2026-09-16'
+  assunto: 'Operações matriciais: adição, multiplicação por escalar, multiplicação e transposição.'
+- data: '2026-09-21'
+  assunto: 1ª prova
+  prova: true
+- data: '2026-09-23'
+  assunto: A inversa de uma matriz.
+- data: '2026-09-28'
+  assunto: Caracterizações de matrizes invertíveis.
+- data: '2026-09-30'
+  assunto: Subespaços de ℝⁿ.
+- data: '2026-10-05'
+  assunto: Dimensão de subespaço do ℝⁿ. Posto de uma matriz. Introdução aos determinantes.
+- data: '2026-10-07'
+  assunto: 'Determinantes: fórmula geral da expansão em cofatores; determinante de uma matriz triangular. Propriedades dos determinantes.'
+- data: '2026-10-14'
+  assunto: Propriedades dos determinantes (continuação).
+- data: '2026-10-19'
+  assunto: Regra de Cramer.
+- data: '2026-10-21'
+  assunto: 'Espaços vetoriais (abstratos, com coeficientes reais): definição e exemplos.'
+- data: '2026-10-28'
+  assunto: Exemplos de espaços vetoriais (abstratos) e subespaços vetoriais.
+- data: '2026-11-04'
+  assunto: Revisão ativa da segunda unidade.
+- data: '2026-11-09'
+  assunto: 2ª prova
+  prova: true
+- data: '2026-11-11'
+  assunto: Núcleo e conjunto-imagem de uma transformação linear. Conjuntos linearmente independentes e bases em espaços vetoriais gerais.
+- data: '2026-11-16'
+  assunto: Conjuntos linearmente independentes e bases em espaços vetoriais gerais (continuação). Sistemas de coordenadas.
+- data: '2026-11-18'
+  assunto: A dimensão de um espaço vetorial.
+- data: '2026-11-23'
+  assunto: Mudança de base.
+- data: '2026-11-30'
+  assunto: 'Matriz de uma transformação linear T: V → V. Autovetores, autovalores e a equação característica.'
+- data: '2026-12-02'
+  assunto: Diagonalização.
+- data: '2026-12-04'
+  assunto: Exercícios de diagonalização.
+- data: '2026-12-07'
+  assunto: Produto interno.
+- data: '2026-12-09'
+  assunto: 3ª prova
+  prova: true
+- data: '2026-12-16'
+  assunto: Final
+  prova: true

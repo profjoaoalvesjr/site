@@ -1,0 +1,19 @@
+nome: Cálculo Diferencial e Integral IV
+curto: Cálculo IV
+grupo: Cálculo
+ordem: 4
+codigo: MATM0045 / MATM0122
+horas: 60
+requer:
+- c2
+ementa: Equações diferenciais de primeira ordem. Equações diferenciais de segunda ordem. Sequências e séries de números reais. Critérios de convergência. Séries de potências. Soluções de equações diferenciais por séries de potências. Transformada de Laplace. Aplicações.
+basica:
+- 'BOYCE, W. E.; DIPRIMA, R. C. **Equações diferenciais elementares e problemas de valores de contorno**. 10. ed. Rio de Janeiro: LTC, 2017.'
+- 'ZILL, D. G.; CULLEN, M. R. **Equações diferenciais**. 3. ed. São Paulo: Makron Books, 2000. v. 1-2.'
+- 'SIMMONS, G. F.; KRANTZ, S. G. **Equações diferenciais**: teoria, técnica e prática. São Paulo: McGraw-Hill, 2008.'
+- 'STEWART, J. **Cálculo**. 8. ed. São Paulo: Cengage Learning, 2017. v. 2.'
+- 'EDWARDS, C. H.; PENNEY, D. E. **Equações diferenciais elementares com problemas de contorno**. 3. ed. Rio de Janeiro: LTC, 1995.'
+complementar:
+- 'GUIDORIZZI, H. L. **Um curso de Cálculo**. 5. ed. Rio de Janeiro: LTC, 2002. v. 4.'
+- 'KREYSZIG, E. **Advanced engineering mathematics**. 10. ed. Hoboken: Wiley, 2011.'
+- 'OLIVEIRA, E. C. **Métodos matemáticos para engenharia**. 2. ed. Rio de Janeiro: SBM, 2010.'

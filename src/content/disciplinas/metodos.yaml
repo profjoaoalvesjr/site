@@ -1,0 +1,10 @@
+nome: Métodos Matemáticos para Engenharia
+grupo: Métodos Matemáticos
+ordem: 1
+horas: 60
+requer:
+- c4
+ementa: Números complexos. Funções analíticas. Integrais. Séries de potências. Resíduos e polos. Transformações conformes.
+basica:
+- 'ÁVILA, G. **Variáveis complexas e aplicações**. 3. ed. Rio de Janeiro: LTC.'
+- 'CHURCHILL, R. V. **Variáveis complexas e suas aplicações**. São Paulo: McGraw-Hill.'

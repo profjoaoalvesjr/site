@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { disciplinas, GRUPOS, turmas } from '../dados';
+const atual = (id: string) => turmas.find(t => t.data.disciplina.id === id && t.data.situacao === 'atual');
+---
+<Base titulo="Disciplinas" modo="grafite" arte="disciplinas" secao="Disciplinas">
+  {GRUPOS.map(g => <section><h2>{g}</h2><ul class="filetes">{disciplinas.filter(d => d.data.grupo === g).map(d =>
+    <li><a class="linha" href={`/${d.id}/`}><strong>{d.data.nome}</strong><span>{atual(d.id) ? `turma em ${atual(d.id)!.data.periodo}` : ''}</span></a></li>)}</ul></section>)}
+</Base>

@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro'; import Citar from '../../../layouts/Citar.astro'; import Unidades from '../../../layouts/Unidades.astro';
+import { materiais, disciplinas, nomeMaterial } from '../../../dados';
+export const getStaticPaths = () => materiais.map(m => ({ params: { material: m.id }, props: { m } }));
+const { m } = Astro.props; const usam = disciplinas.filter(d => d.data.materiais.some(r => r.id === m.id));
+---
+<Base titulo={m.data.titulo} arte={m.id} trilha={[['/materiais/', 'Materiais']]} sob={m.data.colecao && nomeMaterial(m)} secao="Materiais" descricao={m.data.descricao}>
+  <section class="duas">
+    <div><div class="texto" style="margin-bottom:22px"><p>{m.data.descricao}</p></div><Unidades material={m.id} /></div>
+    <aside class="lado">
+      {usam.length > 0 && <><h3>Disciplinas</h3><ul>{usam.map(d => <li><a href={`/${d.id}/`}>{d.data.nome}</a></li>)}</ul></>}
+      <h3>Como citar</h3><Citar titulo={`${m.data.titulo}`} em={m.data.colecao && nomeMaterial(m)} />
+      <h3>Uso</h3><p>Livre para fins educacionais e científicos, com citação do autor (CC BY-NC-SA 4.0). <a href="/uso/">Saiba mais</a></p>
+    </aside>
+  </section>
+</Base>
