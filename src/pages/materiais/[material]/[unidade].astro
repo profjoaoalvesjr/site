@@ -13,7 +13,6 @@ const requer = x.requer.map(r => unidade(r.id)).filter(v => !!v);
       {x.videos.length > 0 && <><h2>Vídeos</h2>{x.videos.map(v => <figure><iframe src={`https://www.youtube-nocookie.com/embed/${v.youtube}`} title={v.titulo} loading="lazy" allowfullscreen></iframe><figcaption>{v.titulo}</figcaption></figure>)}</>}
       {x.slides.length > 0 && <><h2>Slides</h2>{x.slides.filter(s => s.paginas.length).map(s => <ul class="paginas">{s.paginas.map((p, k) => <li><img src={`/arquivos/paginas/${p}.webp`} alt={`${s.titulo}, página ${k + 1}`} width="960" height="540" loading="lazy" /></li>)}</ul>)}
         <ul class="filetes">{x.slides.map(s => <li><a class="linha" href={`/arquivos/${s.arquivo}`}><strong>{s.titulo}</strong><span>PDF</span></a></li>)}</ul></>}
-      {x.texto && <><h2>Texto</h2><ul class="filetes"><li><a class="linha" href={`/arquivos/${x.texto}`}><strong>Capítulo do livro</strong><span>PDF</span></a></li></ul></>}
       {x.exercicios.length > 0 && <><h2>Exercícios</h2><ul class="filetes">{x.exercicios.map(s => <li><a class="linha" href={`/arquivos/${s.arquivo}`}><strong>{s.titulo}</strong><span>PDF</span></a></li>)}</ul></>}
       <nav class="vizinhas" aria-label="Unidades vizinhas">{ant ? <a href={`/materiais/${ant.id}/`}>← {ant.data.titulo}</a> : <span></span>}{prox && <a href={`/materiais/${prox.id}/`}>{prox.data.titulo} →</a>}</nav>
     </div>
@@ -21,7 +20,7 @@ const requer = x.requer.map(r => unidade(r.id)).filter(v => !!v);
       {requer.length > 0 && <><h3>Convém saber antes</h3><ul>{requer.map(r => <li><a href={`/materiais/${r.id}/`}>{r.data.titulo}</a></li>)}</ul></>}
       <h3>Versão</h3><p>{data(x.versao)}</p>
       <h3>Como citar</h3><Citar titulo={x.titulo} em={`${nomeMaterial(m)}, ${m.data.titulo}`} ano={x.versao.getUTCFullYear()} />
-      <h3>Uso</h3><p>Livre para fins educacionais e científicos, com citação do autor (CC BY-NC-SA 4.0). <a href="/uso/">Saiba mais</a></p>
+      <h3>Uso</h3><p>Slides, vídeos e listas são livres para fins educacionais e científicos, com citação do autor (CC BY-NC-SA 4.0). <a href="/uso/">Saiba mais</a></p>
     </aside>
   </section>
 </Base>

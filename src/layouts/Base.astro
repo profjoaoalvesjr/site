@@ -20,7 +20,7 @@ const menu = [['/disciplinas/', 'Disciplinas'], ...(materiais.length ? [['/mater
     {PREVIA && <p class="previa">Prévia: inclui rascunhos, e os arquivos das unidades ainda não estão ligados.</p>}
     <header class={`topo ${modo}`}>
       <div class="barra">
-        <a href="/" aria-label="Prof. João Alves, página inicial"><img src={modo === 'bege' ? '/arte/logo.svg' : '/arte/logo-negativo.svg'} alt="JOÃO" width="116" height="37" /></a>
+        <a href="/" aria-label="Prof. João Alves, página inicial"><img src={`/arte/logo-${modo}.svg`} alt="JOÃO" width="116" height="37" /></a>
         <nav aria-label="Principal"><ul>{menu.map(([h, t]) => <li><a href={h} aria-current={secao === t ? 'page' : undefined}>{t}</a></li>)}</ul></nav>
       </div>
       {inicio ? <slot name="capa" /> :
@@ -34,7 +34,7 @@ const menu = [['/disciplinas/', 'Disciplinas'], ...(materiais.length ? [['/mater
     </header>
     <main id="conteudo"><slot /></main>
     <footer class="rodape">
-      <div><img src="/arte/logo-negativo.svg" alt="" width="104" height="33" /><p>Prof. João Alves</p><p>Universidade Federal do Vale do São Francisco</p></div>
+      <div><img src="/arte/logo-rodape.svg" alt="" width="104" height="33" /><p>Prof. João Alves</p><p>Universidade Federal do Vale do São Francisco</p></div>
       <div><p><a href="mailto:joao.alvesj@univasf.edu.br">joao.alvesj@univasf.edu.br</a></p><p><a href="https://www.youtube.com/channel/UCauCjDCwr-G0zYVv68TroaA">Canal no YouTube</a></p><p><a href="http://lattes.cnpq.br/3992010663568079">Currículo Lattes</a></p></div>
       <div><p>© {new Date().getFullYear()} João Alves</p><p><a href="/uso/">Uso dos materiais</a></p></div>
     </footer>

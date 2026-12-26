@@ -17,7 +17,7 @@ export const material = (id: string) => materiais.find(m => m.id === id);
 export const unidade = (id: string) => unidades.find(u => u.id === id);
 export const nomeMaterial = (m: { data: { titulo: string, colecao?: string, volume?: string } }) => m.data.colecao ? `${m.data.colecao} ${m.data.volume ?? ''}`.trim() : m.data.titulo;
 export const linkTurma = (t: Turma) => `/${t.data.disciplina.id}/${t.data.periodo.replace('.', '-')}-${t.data.turma.toLowerCase()}/`;
-export const recursos = (u: Unidade) => [u.data.slides.length && 'slides', u.data.texto && 'texto', u.data.exercicios.length && 'exercícios', u.data.videos.length && 'vídeo'].filter(Boolean).join(', ');
+export const recursos = (u: Unidade) => [u.data.slides.length && 'slides', u.data.exercicios.length && 'exercícios', u.data.videos.length && 'vídeo'].filter(Boolean).join(', ');
 export const dia = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'UTC' });
 export const data = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const semana = (d: Date) => d.toLocaleDateString('pt-BR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '');

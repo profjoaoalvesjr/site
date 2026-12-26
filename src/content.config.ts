@@ -21,7 +21,7 @@ export const collections = {
   }) }),
   unidades: defineCollection({ loader: yaml('unidades'), schema: z.object({   // o nome da pasta é o do material
     titulo: z.string(), ordem: z.number(), versao: z.coerce.date(), resumo: z.string().optional(), requer: z.array(reference('unidades')).default([]),
-    slides: z.array(arquivo).default([]), texto: z.string().optional(), exercicios: z.array(arquivo).default([]),
+    slides: z.array(arquivo).default([]), exercicios: z.array(arquivo).default([]),
     videos: z.array(z.object({ titulo: z.string(), youtube: z.string() })).default([]), rascunho,
   }) }),
   turmas: defineCollection({ loader: yaml('turmas'), schema: z.object({
