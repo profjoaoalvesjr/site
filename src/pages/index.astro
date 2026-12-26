@@ -5,8 +5,8 @@ const atuais = turmas.filter(t => t.data.situacao === 'atual');
 ---
 <Base titulo="Prof. João Alves" modo="vinho">
   <div class="capa" slot="capa">
-    <div class="caixa"><h1>Aulas e materiais de Matemática</h1><p>João Alves, professor da Univasf</p></div>
-    <img src="/arte/inicio.webp" alt="" />
+    <div class="titulo"><div class="caixa"><h1>Aulas e materiais de Matemática</h1><p>João Alves, professor da Univasf</p></div></div>
+    <div class="padrao"><img src="/arte/inicio.webp" alt="" /></div>
   </div>
   {atuais.length > 0 && <section><h2>Turmas de {atuais[0].data.periodo}</h2>
     <div class="turmas">{atuais.map(t => <a class="chamada" href={linkTurma(t)}><strong>{disciplina(t.data.disciplina.id).data.nome}</strong><span>{t.data.horario}</span></a>)}</div></section>}
@@ -17,16 +17,21 @@ const atuais = turmas.filter(t => t.data.situacao === 'atual');
     <div class="grupos">{GRUPOS.map(g => <div><h3>{g}</h3><ul>{disciplinas.filter(d => d.data.grupo === g).map(d => <li><a href={`/${d.id}/`}>{d.data.curto ?? d.data.nome}</a></li>)}</ul></div>)}</div></section>
 </Base>
 <style>
-  .capa { position: relative; min-height: clamp(330px, 40vw, 460px); display: flex; align-items: center; padding: 40px var(--lado) 56px; overflow: hidden; }
-  .capa img { position: absolute; right: 0; top: 0; height: 100%; width: 44%; object-fit: cover; object-position: left center; max-width: none; }
+  /* Título e padrão em colunas separadas. Tudo na moldura é medido por --t, que diminui com a largura da coluna: título, subtítulo e moldura encolhem juntos. */
+  .capa { display: grid; grid-template-columns: minmax(0, 1fr) 44%; min-height: clamp(330px, 40vw, 460px); }
+  .titulo { container-type: inline-size; align-self: center; padding: 40px 32px 56px var(--lado); }
+  .caixa { --t: clamp(26px, calc((min(100cqi, 500px) - 60px) / 8.3), 46px); position: relative; max-width: 500px; padding: calc(var(--t) * .65) calc(var(--t) * .5) calc(var(--t) * .65) calc(var(--t) * .74); }
+  .caixa h1 { font-size: var(--t); } .caixa p { font-size: max(15px, calc(var(--t) * .37)); color: var(--s); margin-top: calc(var(--t) * .3); }
   /* a volta aberta do J: a borda de cima é a de baixo dividida por 1,618 */
-  .caixa { position: relative; z-index: 1; width: min(500px, 100%); padding: 30px 26px 30px 34px; } .caixa p { color: var(--rosa2); margin-top: 14px; }
-  .caixa::before, .caixa::after { content: ''; position: absolute; pointer-events: none; border: 2px solid var(--rosa2); }
+  .caixa::before, .caixa::after { content: ''; position: absolute; pointer-events: none; border: 2px solid var(--r); }
   .caixa::before { inset: 0 38.2% 50% 0; border-width: 2px 0 0 2px; border-radius: 16px 0 0 0; } .caixa::after { inset: 50% 0 0 0; border-width: 0 0 2px 2px; border-radius: 0 0 0 16px; }
+  /* o padrão tem tamanho fixo e fica preso à esquerda: o corte cai sempre no mesmo ponto do desenho */
+  .padrao { position: relative; overflow: hidden; } .padrao img { position: absolute; left: 0; top: 0; height: max(100%, 460px); width: auto; min-width: 100%; max-width: none; object-fit: cover; object-position: left top; }
   .turmas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; } .turmas .chamada { margin: 0; }
   .intro { max-width: 62ch; margin-bottom: 22px; }
   .capas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; } .capas img { width: 100%; height: auto; border-radius: 3px; transition: transform .18s; } .capas a:hover img { transform: translateY(-5px); }
   .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 28px 36px; } .grupos h3 { border-top: 2px solid var(--vinho2); padding-top: 10px; margin-bottom: 8px; } .grupos li { padding: 4px 0; }
-  @media (max-width: 700px) { .capas { grid-template-columns: 1fr 1fr; gap: 14px; } .capa { align-items: flex-start; min-height: 480px; } .capa img { width: 100%; height: 44%; top: auto; bottom: 0; } }
+  @media (max-width: 700px) { .capas { grid-template-columns: 1fr 1fr; gap: 14px; } }
+  @media (max-width: 640px) { .capa { grid-template-columns: 1fr; min-height: 0; } .titulo { padding: 34px var(--lado) 38px; } .padrao { height: 210px; } }
   @media (prefers-reduced-motion: reduce) { .capas img { transition: none; } }
 </style>

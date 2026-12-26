@@ -15,10 +15,10 @@ const menu = [['/disciplinas/', 'Disciplinas'], ...(materiais.length ? [['/mater
     <link rel="icon" type="image/svg+xml" href="/arte/favicon.svg" />
     {PREVIA && <meta name="robots" content="noindex" />}
   </head>
-  <body>
+  <body class={modo}>
     <a class="pular" href="#conteudo">Ir para o conteúdo</a>
     {PREVIA && <p class="previa">Prévia: inclui rascunhos, e os arquivos das unidades ainda não estão ligados.</p>}
-    <header class={`topo ${modo}`}>
+    <header class="topo">
       <div class="barra">
         <a href="/" aria-label="Prof. João Alves, página inicial"><img src={`/arte/logo-${modo}.svg`} alt="JOÃO" width="116" height="37" /></a>
         <nav aria-label="Principal"><ul>{menu.map(([h, t]) => <li><a href={h} aria-current={secao === t ? 'page' : undefined}>{t}</a></li>)}</ul></nav>
